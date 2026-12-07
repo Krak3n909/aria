@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+
+func main() {
+    # Basic scientific notation
+    assert Float.parse("1.0E3")! == 1000.0f;
+    assert Float.parse("1.0e3")! == 1000.0f;
+    assert Float.parse("1.0E+3")! == 1000.0f;
+    assert Float.parse("1.0E-3")! == 0.001f;
+    
+    # No decimal point
+    assert Float.parse("1E3")! == 1000.0f;
+    assert Float.parse("5E2")! == 500.0f;
+    
+    # Leading decimal
+    assert Float.parse(".5E2")! == 50.0f;
+    assert Float.parse(".5e-1")! == 0.05f;
+    
+    # Negative numbers
+    assert Float.parse("-1.0E3")! == -1000.0f;
+    assert Float.parse("-1.0E-3")! == -0.001f;
+    assert Float.parse("-5E2")! == -500.0f;
+    
+    # With + sign
+    assert Float.parse("+1.0E3")! == 1000.0f;
+    assert Float.parse("+5E2")! == 500.0f;
+    
+    # Error cases
+    assert Float.parse("1.0E").is_Err();
+    assert Float.parse("1.0E+").is_Err();
+    assert Float.parse("1.0E-").is_Err();
+    assert Float.parse("E3").is_Err();
+    assert Float.parse(".E3").is_Err();
+    assert Float.parse("1.0E3.5").is_Err();
+    assert Float.parse("").is_Err();
+    assert Float.parse("-").is_Err();
+    assert Float.parse("+").is_Err();
+    assert Float.parse(".").is_Err();
+}
